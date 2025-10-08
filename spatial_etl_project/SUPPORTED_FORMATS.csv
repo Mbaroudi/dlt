@@ -1,0 +1,97 @@
+Category,Format,Extension,Read Support,Write Support,Library/Tool,Notes,Use Case
+Spatial Vector,GeoJSON,.geojson,Yes,Yes,dlt + Shapely,Native JSON format with geometry,Web mapping APIs
+Spatial Vector,Shapefile,.shp/.shx/.dbf,Yes,Yes,GDAL/OGR + dlt,ESRI standard format,Legacy GIS systems
+Spatial Vector,GeoPackage,.gpkg,Yes,Yes,GDAL/OGR,SQLite-based OGC standard,Modern GIS interchange
+Spatial Vector,KML,.kml,Yes,Yes,GDAL/OGR,Google Earth format,Visualization
+Spatial Vector,KMZ,.kmz,Yes,Yes,GDAL/OGR,Compressed KML,Visualization
+Spatial Vector,GML,.gml,Yes,Yes,GDAL/OGR,Geography Markup Language,OGC standard
+Spatial Vector,TopoJSON,.topojson,Yes,Yes,Custom parser,Topology-preserving GeoJSON,Web maps with shared boundaries
+Spatial Vector,WKT,text,Yes,Yes,Shapely,Well-Known Text geometry,SQL spatial columns
+Spatial Vector,WKB,binary,Yes,Yes,Shapely,Well-Known Binary geometry,Binary spatial storage
+Spatial Vector,GeoParquet,.parquet,Yes,Yes,Apache Sedona + dlt,Columnar format with geometries,Big data spatial analytics
+Spatial Vector,FlatGeobuf,.fgb,Yes,Yes,GDAL/OGR,Cloud-optimized streaming format,Large datasets over HTTP
+Spatial Vector,GeoJSON-LD,.jsonld,Yes,Yes,Custom parser,Linked data GeoJSON,Semantic web
+Spatial Vector,MVT,.mvt,Yes,Yes,Mapbox tools,Mapbox Vector Tiles,Vector tile services
+Spatial Vector,PostGIS,database,Yes,Yes,psycopg2 + PostGIS,PostgreSQL spatial extension,Spatial database
+Spatial Vector,SpatiaLite,database,Yes,Yes,sqlite3 + SpatiaLite,SQLite spatial extension,Embedded spatial DB
+Spatial Vector,DXF,.dxf,Yes,Yes,GDAL/OGR,AutoCAD Drawing Exchange,CAD interoperability
+Spatial Vector,DWG,.dwg,Yes,Limited,GDAL/OGR + proprietary,AutoCAD native format,CAD systems
+Spatial Vector,ESRI File GDB,.gdb,Yes,Limited,GDAL/OGR,ESRI Geodatabase,ArcGIS ecosystem
+Spatial Vector,MapInfo TAB,.tab,Yes,Yes,GDAL/OGR,MapInfo native format,MapInfo Professional
+Spatial Vector,GPX,.gpx,Yes,Yes,GDAL/OGR,GPS Exchange Format,GPS tracks and waypoints
+Spatial Vector,OSM,.osm,Yes,Yes,GDAL/OGR,OpenStreetMap XML,Crowdsourced mapping
+Spatial Vector,OSM PBF,.pbf,Yes,Yes,osmium + GDAL,OpenStreetMap Protocol Buffers,Large OSM extracts
+Spatial Raster,GeoTIFF,.tif/.tiff,Yes,Yes,GDAL + rasterio,Georeferenced TIFF,Satellite imagery
+Spatial Raster,COG,.tif,Yes,Yes,GDAL + rasterio,Cloud-Optimized GeoTIFF,Cloud-native raster
+Spatial Raster,JPEG2000,.jp2,Yes,Yes,GDAL,Compressed imagery,High compression needs
+Spatial Raster,ECW,.ecw,Yes,Yes,GDAL + ECW SDK,Enhanced Compression Wavelet,Large imagery archives
+Spatial Raster,MrSID,.sid,Yes,Limited,GDAL + MrSID SDK,Multi-resolution Seamless Image,Aerial photography
+Spatial Raster,HDF,.hdf/.h5,Yes,Yes,GDAL + h5py,Hierarchical Data Format,Scientific datasets
+Spatial Raster,NetCDF,.nc,Yes,Yes,GDAL + netCDF4,Network Common Data Form,Climate/ocean data
+Spatial Raster,GRIB,.grb/.grib,Yes,Yes,GDAL + pygrib,Gridded Binary,Weather/climate models
+Spatial Raster,ASCII Grid,.asc,Yes,Yes,GDAL + numpy,ESRI ASCII Grid,Simple elevation data
+Spatial Raster,XYZ,.xyz,Yes,Yes,Custom parser,Point cloud ASCII,Elevation points
+Non-Spatial,CSV,.csv,Yes,Yes,dlt + pandas,Comma-separated values,Tabular data
+Non-Spatial,JSON,.json,Yes,Yes,dlt,JavaScript Object Notation,APIs and configs
+Non-Spatial,JSONL,.jsonl,Yes,Yes,dlt,JSON Lines,Streaming data
+Non-Spatial,Parquet,.parquet,Yes,Yes,dlt + PyArrow,Apache Parquet columnar,Analytics
+Non-Spatial,Avro,.avro,Yes,Yes,dlt + fastavro,Apache Avro binary,Hadoop ecosystem
+Non-Spatial,XML,.xml,Yes,Yes,dlt + lxml,Extensible Markup Language,Enterprise data
+Non-Spatial,Excel,.xlsx/.xls,Yes,Yes,dlt + openpyxl,Microsoft Excel,Business reporting
+Non-Spatial,ODS,.ods,Yes,Yes,dlt + odfpy,OpenDocument Spreadsheet,Open office suites
+Non-Spatial,TSV,.tsv,Yes,Yes,dlt + pandas,Tab-separated values,Unix tools
+Non-Spatial,Feather,.feather,Yes,Yes,dlt + PyArrow,Arrow IPC format,Fast dataframe interchange
+Non-Spatial,ORC,.orc,Yes,Yes,dlt + PyArrow,Optimized Row Columnar,Hadoop/Hive
+Non-Spatial,Protocol Buffers,.proto,Yes,Yes,protobuf,Google Protocol Buffers,gRPC services
+Non-Spatial,MessagePack,.msgpack,Yes,Yes,msgpack,Binary JSON alternative,IoT/embedded
+Non-Spatial,YAML,.yaml/.yml,Yes,Yes,PyYAML,YAML Ain't Markup Language,Configuration files
+Non-Spatial,TOML,.toml,Yes,Yes,tomli/tomllib,Tom's Obvious Minimal Language,Config files
+Non-Spatial,INI,.ini,Yes,Yes,configparser,Windows INI format,Legacy configs
+Non-Spatial,HDF5,.h5/.hdf5,Yes,Yes,h5py,Hierarchical Data Format 5,Scientific data
+Non-Spatial,SQLite,.db/.sqlite,Yes,Yes,sqlite3,Embedded database,Local storage
+Non-Spatial,PostgreSQL,database,Yes,Yes,psycopg2,Relational database,OLTP workloads
+Non-Spatial,MySQL,database,Yes,Yes,mysql-connector,Relational database,Web applications
+Non-Spatial,SQL Server,database,Yes,Yes,pymssql,Microsoft SQL Server,Enterprise databases
+Non-Spatial,Oracle,database,Yes,Yes,cx_Oracle,Oracle Database,Enterprise databases
+Non-Spatial,MongoDB,database,Yes,Yes,pymongo,Document database,NoSQL applications
+Non-Spatial,Redis,database,Yes,Yes,redis-py,In-memory store,Caching/sessions
+Non-Spatial,Elasticsearch,database,Yes,Yes,elasticsearch-py,Search engine,Full-text search
+Non-Spatial,DuckDB,.duckdb,Yes,Yes,duckdb,Analytical database,OLAP queries
+Non-Spatial,BigQuery,cloud,Yes,Yes,google-cloud-bigquery,Google BigQuery,Data warehouse
+Non-Spatial,Redshift,cloud,Yes,Yes,psycopg2,Amazon Redshift,Data warehouse
+Non-Spatial,Snowflake,cloud,Yes,Yes,snowflake-connector,Snowflake,Data warehouse
+Non-Spatial,Databricks,cloud,Yes,Yes,databricks-sql-connector,Databricks,Analytics platform
+Non-Spatial,S3,.various,Yes,Yes,boto3,Amazon S3,Object storage
+Non-Spatial,Azure Blob,.various,Yes,Yes,azure-storage-blob,Azure Blob Storage,Object storage
+Non-Spatial,GCS,.various,Yes,Yes,google-cloud-storage,Google Cloud Storage,Object storage
+Non-Spatial,FTP,.various,Yes,Yes,ftplib,File Transfer Protocol,Legacy file transfer
+Non-Spatial,SFTP,.various,Yes,Yes,paramiko,SSH File Transfer Protocol,Secure file transfer
+Non-Spatial,HTTP/HTTPS,.various,Yes,Yes,requests,Web resources,APIs and downloads
+Non-Spatial,WebDAV,.various,Yes,Yes,webdavclient3,Web Distributed Authoring,Collaborative editing
+Streaming,Kafka,stream,Yes,Yes,kafka-python,Apache Kafka,Event streaming
+Streaming,Kinesis,stream,Yes,Yes,boto3,AWS Kinesis,Real-time streaming
+Streaming,Pub/Sub,stream,Yes,Yes,google-cloud-pubsub,Google Pub/Sub,Message queue
+Streaming,MQTT,stream,Yes,Yes,paho-mqtt,Message Queue Telemetry,IoT messaging
+Streaming,RabbitMQ,stream,Yes,Yes,pika,RabbitMQ,Message broker
+Streaming,ActiveMQ,stream,Yes,Yes,stomp.py,Apache ActiveMQ,Enterprise messaging
+API,REST API,N/A,Yes,Yes,dlt + requests,RESTful services,Most web APIs
+API,GraphQL,N/A,Yes,Yes,dlt + gql,GraphQL queries,Modern APIs
+API,SOAP,N/A,Yes,Yes,zeep,SOAP web services,Enterprise systems
+API,OData,N/A,Yes,Yes,pyodata,Open Data Protocol,SAP/Microsoft
+API,gRPC,N/A,Yes,Yes,grpcio,Google RPC,Microservices
+Spatial API,WFS,service,Yes,Yes,OWSLib + GDAL,Web Feature Service,OGC vector data
+Spatial API,WMS,service,Yes,Limited,OWSLib,Web Map Service,OGC raster maps
+Spatial API,WCS,service,Yes,Yes,OWSLib,Web Coverage Service,OGC raster data
+Spatial API,WMTS,service,Yes,Limited,OWSLib,Web Map Tile Service,Tiled maps
+Spatial API,ArcGIS REST,service,Yes,Yes,arcgis + requests,ArcGIS REST API,ESRI services
+Spatial API,Mapbox,service,Yes,Yes,requests,Mapbox APIs,Vector tiles and routing
+Spatial API,Google Maps,service,Yes,No,googlemaps,Google Maps APIs,Geocoding and routing
+Spatial API,OpenStreetMap,service,Yes,Yes,osmium + overpass,Overpass API,OSM data queries
+Special,LAS/LAZ,.las/.laz,Yes,Yes,laspy,LiDAR point clouds,Aerial laser scanning
+Special,E57,.e57,Yes,Yes,pye57,3D point cloud,Terrestrial laser scanning
+Special,PLY,.ply,Yes,Yes,plyfile,Polygon file format,3D meshes
+Special,STL,.stl,Yes,Yes,numpy-stl,Stereolithography,3D printing
+Special,OBJ,.obj,Yes,Yes,trimesh,Wavefront OBJ,3D models
+Special,3D Tiles,.b3dm/.i3dm,Yes,Yes,py3dtiles,Cesium 3D Tiles,Web 3D visualization
+Special,CityGML,.gml,Yes,Yes,GDAL/OGR,3D city models,Urban planning
+Special,IFC,.ifc,Yes,Limited,ifcopenshell,Industry Foundation Classes,BIM/architecture

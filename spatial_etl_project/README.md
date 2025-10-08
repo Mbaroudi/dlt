@@ -44,6 +44,8 @@ spatial_etl_project/
 # Core dependencies (required)
 pip install -r requirements.txt
 
+# Includes: dlt, shapely, pyproj, dagster (for lineage)
+
 # Optional: GDAL (for Shapefile/Raster support)
 brew install gdal  # macOS
 # or
@@ -97,7 +99,31 @@ See [SEDONA_DOCKER_GUIDE.md](SEDONA_DOCKER_GUIDE.md) for details.
 python examples/05_esri_to_postgis.py
 ```
 
-### 5. Run Tests
+### 5. View Data Lineage (Optional)
+
+**Visual lineage graph and asset catalog (dbt-style):**
+
+```bash
+# Install Dagster (included in requirements.txt)
+pip install dagster dagster-webserver
+
+# Start Dagster UI
+./run_dagster.sh
+# or
+dagster dev -f dagster_assets.py
+
+# Open browser: http://localhost:3000
+```
+
+**Features:**
+- 📊 Visual lineage DAG
+- 📚 Asset catalog with metadata
+- ⚡ Real-time monitoring
+- ✅ Data quality checks
+
+See [DAGSTER_SETUP.md](DAGSTER_SETUP.md) for details.
+
+### 6. Run Tests
 
 ```bash
 # All tests
