@@ -1,0 +1,25 @@
+[32m2025-10-09 09:07:44 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30020 - LOGS_CAPTURED - Started capturing logs in process (pid: 30020).
+[32m2025-10-09 09:07:44 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30020 - hospital_service_areas - STEP_START - Started execution of step "hospital_service_areas".
+[32m2025-10-09 09:07:44 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - hospital_service_areas - Loading file from: /Users/malek/dlt/dlt/spatial_etl_project/.tmp_dagster_home_b90lh0g5/storage/raw_hospitals_demo using PickledObjectFilesystemIOManager...
+[32m2025-10-09 09:07:44 +0200[0m - dagster - [34mERROR[0m - [31m__ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30020 - hospital_service_areas - STEP_FAILURE - Execution of step "hospital_service_areas" failed.
+
+dagster._core.errors.DagsterExecutionLoadInputError: Error occurred while loading input "raw_hospitals_demo" of step "hospital_service_areas"::
+
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/malek/dlt/dlt/spatial_etl_project/.tmp_dagster_home_b90lh0g5/storage/raw_hospitals_demo'
+
+Stack Trace:
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/execution/plan/utils.py", line 57, in op_execution_error_boundary
+    yield
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/execution/plan/inputs.py", line 619, in _load_input_with_input_manager
+    value = input_manager.load_input(context)
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/storage/upath_io_manager.py", line 406, in load_input
+    return self._load_single_input(path, context)
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/storage/upath_io_manager.py", line 273, in _load_single_input
+    obj = self.load_from_path(context=context, path=path)
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/storage/fs_io_manager.py", line 284, in load_from_path
+    with path.open("rb") as file:
+  File "/Users/malek/opt/anaconda3/lib/python3.9/pathlib.py", line 1252, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Users/malek/opt/anaconda3/lib/python3.9/pathlib.py", line 1120, in _opener
+    return self._accessor.open(self, flags, mode)
+[0m

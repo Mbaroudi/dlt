@@ -1,0 +1,67 @@
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30000 - LOGS_CAPTURED - Started capturing logs in process (pid: 30000).
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30000 - raw_cities_demo - STEP_START - Started execution of step "raw_cities_demo".
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mERROR[0m - [31m__ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30000 - raw_cities_demo - STEP_FAILURE - Execution of step "raw_cities_demo" failed.
+
+dagster._core.errors.DagsterExecutionStepExecutionError: Error occurred while executing op "raw_cities_demo"::
+
+dlt.pipeline.exceptions.PipelineStepFailed: Pipeline execution failed at `step=load` when processing package with `load_id=1759993661.6527019` with exception:
+
+<class 'dlt.destinations.exceptions.DestinationConnectionError'>
+Connection with `client_type=DuckDbSqlClient` to `dataset_name=geoprocessing_demo_20251009070741` failed. Please check if you configured the credentials at all and provided the right credentials values. You can be also denied access or your internet connection may be down. The actual reason given is: IO Error: Could not set lock on file "/Users/malek/dlt/dlt/spatial_etl_project/spatial_demo.duckdb": Resource temporarily unavailable
+
+Stack Trace:
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/execution/plan/utils.py", line 57, in op_execution_error_boundary
+    yield
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_utils/__init__.py", line 392, in iterate_with_context
+    next_output = next(iterator)
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/execution/plan/compute_generator.py", line 137, in _coerce_op_compute_fn_to_iterator
+    result = invoke_compute_fn(
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/execution/plan/compute_generator.py", line 117, in invoke_compute_fn
+    return fn(context, **args_to_pass) if context_arg_provided else fn(**args_to_pass)
+  File "dagster_demo.py", line 192, in raw_cities_demo
+    info = pipeline.run(cities_source())
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 223, in _wrap
+    step_info = f(self, *args, **kwargs)
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 272, in _wrap
+    return f(self, *args, **kwargs)
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 737, in run
+    return self.load(destination, dataset_name, credentials=credentials)
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 223, in _wrap
+    step_info = f(self, *args, **kwargs)
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 163, in _wrap
+    return f(self, *args, **kwargs)
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 272, in _wrap
+    return f(self, *args, **kwargs)
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 600, in load
+    raise PipelineStepFailed(
+
+The above exception was caused by the following exception:
+dlt.destinations.exceptions.DestinationConnectionError: Connection with `client_type=DuckDbSqlClient` to `dataset_name=geoprocessing_demo_20251009070741` failed. Please check if you configured the credentials at all and provided the right credentials values. You can be also denied access or your internet connection may be down. The actual reason given is: IO Error: Could not set lock on file "/Users/malek/dlt/dlt/spatial_etl_project/spatial_demo.duckdb": Resource temporarily unavailable
+
+Stack Trace:
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 594, in load
+    runner.run_pool(load_step.config, load_step)
+  File "/Users/malek/dlt/dlt/dlt/common/runners/pool_runner.py", line 203, in run_pool
+    while _run_func():
+  File "/Users/malek/dlt/dlt/dlt/common/runners/pool_runner.py", line 196, in _run_func
+    run_metrics = run_f.run(cast(TExecutor, pool))
+  File "/Users/malek/dlt/dlt/dlt/load/load.py", line 639, in run
+    self.load_single_package(load_id, schema)
+  File "/Users/malek/dlt/dlt/dlt/load/load.py", line 525, in load_single_package
+    with self.get_destination_client(schema) as job_client:
+  File "/Users/malek/dlt/dlt/dlt/destinations/job_client_impl.py", line 424, in __enter__
+    self.sql_client.open_connection()
+  File "/Users/malek/dlt/dlt/dlt/destinations/sql_client.py", line 484, in _wrap
+    raise DestinationConnectionError(type(self).__name__, self.dataset_name, str(ex), ex)
+
+The above exception occurred during handling of the following exception:
+duckdb.duckdb.IOException: IO Error: Could not set lock on file "/Users/malek/dlt/dlt/spatial_etl_project/spatial_demo.duckdb": Resource temporarily unavailable
+
+Stack Trace:
+  File "/Users/malek/dlt/dlt/dlt/destinations/sql_client.py", line 476, in _wrap
+    return f(self, *args, **kwargs)
+  File "/Users/malek/dlt/dlt/dlt/destinations/impl/duckdb/sql_client.py", line 120, in open_connection
+    self._conn = self.credentials.conn_pool.borrow_conn(
+  File "/Users/malek/dlt/dlt/dlt/destinations/impl/duckdb/configuration.py", line 119, in borrow_conn
+    new_conn = duckdb.connect(
+[0m

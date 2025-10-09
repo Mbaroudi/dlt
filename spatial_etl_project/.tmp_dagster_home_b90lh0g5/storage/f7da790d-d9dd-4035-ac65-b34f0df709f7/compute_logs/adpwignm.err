@@ -1,0 +1,45 @@
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30002 - LOGS_CAPTURED - Started capturing logs in process (pid: 30002).
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30002 - raw_schools_demo - STEP_START - Started execution of step "raw_schools_demo".
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mERROR[0m - [31m__ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30002 - raw_schools_demo - STEP_FAILURE - Execution of step "raw_schools_demo" failed.
+
+dagster._core.errors.DagsterExecutionStepExecutionError: Error occurred while executing op "raw_schools_demo"::
+
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/malek/dlt/dlt/spatial_etl_project/data/output/pipelines/spatial_demo/schemas'
+
+Stack Trace:
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/execution/plan/utils.py", line 57, in op_execution_error_boundary
+    yield
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_utils/__init__.py", line 392, in iterate_with_context
+    next_output = next(iterator)
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/execution/plan/compute_generator.py", line 137, in _coerce_op_compute_fn_to_iterator
+    result = invoke_compute_fn(
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/execution/plan/compute_generator.py", line 117, in invoke_compute_fn
+    return fn(context, **args_to_pass) if context_arg_provided else fn(**args_to_pass)
+  File "dagster_demo.py", line 273, in raw_schools_demo
+    pipeline = dlt.pipeline(
+  File "/Users/malek/dlt/dlt/dlt/common/configuration/inject.py", line 274, in _wrap
+    return f(*bound_args.args, **bound_args.kwargs)
+  File "/Users/malek/dlt/dlt/dlt/pipeline/__init__.py", line 164, in pipeline
+    p = _impl_cls(
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 356, in __init__
+    self._init_working_dir(pipeline_name, pipelines_dir)
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 1209, in _init_working_dir
+    self._wipe_working_folder()
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 1254, in _wipe_working_folder
+    self._pipeline_storage.delete_folder("", recursively=True, delete_ro=True)
+  File "/Users/malek/dlt/dlt/dlt/common/storages/file_storage.py", line 103, in delete_folder
+    shutil.rmtree(folder_path, onerror=del_ro)
+  File "/Users/malek/opt/anaconda3/lib/python3.9/shutil.py", line 734, in rmtree
+    _rmtree_safe_fd(fd, path, onerror)
+  File "/Users/malek/opt/anaconda3/lib/python3.9/shutil.py", line 673, in _rmtree_safe_fd
+    onerror(os.rmdir, fullname, sys.exc_info())
+  File "/Users/malek/dlt/dlt/dlt/common/storages/file_storage.py", line 303, in rmtree_del_ro
+    os.chmod(name, stat.S_IWRITE)
+
+The above exception occurred during handling of the following exception:
+FileNotFoundError: [Errno 2] No such file or directory: 'schemas'
+
+Stack Trace:
+  File "/Users/malek/opt/anaconda3/lib/python3.9/shutil.py", line 671, in _rmtree_safe_fd
+    os.rmdir(entry.name, dir_fd=topfd)
+[0m

@@ -165,11 +165,11 @@ def generate_demo_schools() -> List[Dict]:
     description="Load city data with demographics and boundaries",
     compute_kind="dlt",
 )
-def raw_cities_demo(context: AssetExecutionContext) -> MaterializeResult:
+def raw_cities(context: AssetExecutionContext) -> MaterializeResult:
     """
     Extract city data including demographics for spatial analysis.
     """
-    @dlt.resource(name="cities_demo")
+    @dlt.resource(name="cities")
     def cities_source():
         for city in generate_demo_cities():
             # Create simple point geometry
@@ -219,11 +219,11 @@ def raw_cities_demo(context: AssetExecutionContext) -> MaterializeResult:
     description="Load hospital and healthcare facility locations",
     compute_kind="dlt",
 )
-def raw_hospitals_demo(context: AssetExecutionContext) -> MaterializeResult:
+def raw_hospitals(context: AssetExecutionContext) -> MaterializeResult:
     """
     Extract healthcare facility data for accessibility analysis.
     """
-    @dlt.resource(name="hospitals_demo")
+    @dlt.resource(name="hospitals")
     def hospitals_source():
         for hospital in generate_demo_hospitals():
             hospital["geometry"] = json.dumps({
@@ -257,11 +257,11 @@ def raw_hospitals_demo(context: AssetExecutionContext) -> MaterializeResult:
     description="Load educational institution locations",
     compute_kind="dlt",
 )
-def raw_schools_demo(context: AssetExecutionContext) -> MaterializeResult:
+def raw_schools(context: AssetExecutionContext) -> MaterializeResult:
     """
     Extract school and university data for education accessibility.
     """
-    @dlt.resource(name="schools_demo")
+    @dlt.resource(name="schools")
     def schools_source():
         for school in generate_demo_schools():
             school["geometry"] = json.dumps({
@@ -295,16 +295,17 @@ def raw_schools_demo(context: AssetExecutionContext) -> MaterializeResult:
     group_name="geoprocessing",
     description="Create 5km service area buffers around hospitals (Level 1 trauma centers)",
     compute_kind="spatial",
-    ins={"raw_hospitals_demo": AssetIn(key=AssetKey("raw_hospitals_demo"))},
+    deps=[raw_hospitals],
 )
-def hospital_service_areas(context: AssetExecutionContext, raw_hospitals_demo) -> MaterializeResult:
+def hospital_service_areas(context: AssetExecutionContext) -> MaterializeResult:
     """
     Geoprocessing: Buffer Analysis
     
     Create 5km service areas around trauma centers to analyze coverage.
     Real-world use: Emergency response planning, healthcare accessibility.
     """
-    conn = duckdb.connect("spatial_demo.duckdb")
+    # Use standalone demo database (consistent schema names)
+    conn = duckdb.connect("duckdb")
     
     try:
         conn.execute("INSTALL spatial; LOAD spatial;")
@@ -324,7 +325,7 @@ def hospital_service_areas(context: AssetExecutionContext, raw_hospitals_demo) -
             ST_Buffer(ST_GeomFromGeoJSON(geometry), 0.045) as service_area_5km,
             ST_Area(ST_Buffer(ST_GeomFromGeoJSON(geometry), 0.045)) * 12321.0 as coverage_area_sq_km,
             ROUND(beds / (ST_Area(ST_Buffer(ST_GeomFromGeoJSON(geometry), 0.045)) * 12321.0), 2) as beds_per_sq_km
-        FROM geoprocessing_demo.hospitals_demo
+        FROM hospitals
         WHERE trauma_level = 1  -- Only Level 1 trauma centers
     """)
     
@@ -377,19 +378,16 @@ def hospital_service_areas(context: AssetExecutionContext, raw_hospitals_demo) -
     group_name="geoprocessing",
     description="Join cities with hospitals to find healthcare within city boundaries",
     compute_kind="spatial",
-    ins={
-        "raw_cities_demo": AssetIn(key=AssetKey("raw_cities_demo")),
-        "raw_hospitals_demo": AssetIn(key=AssetKey("raw_hospitals_demo")),
-    },
+    deps=[raw_cities, raw_hospitals],
 )
-def cities_with_hospitals(context: AssetExecutionContext, raw_cities_demo, raw_hospitals_demo) -> MaterializeResult:
+def cities_with_hospitals(context: AssetExecutionContext) -> MaterializeResult:
     """
     Geoprocessing: Spatial Join (Point-in-Polygon)
     
     Find which hospitals are within each city's 10km zone.
     Real-world use: Resource allocation, urban planning.
     """
-    conn = duckdb.connect("spatial_demo.duckdb")
+    conn = duckdb.connect("geoprocessing_demo.duckdb")
     
     try:
         conn.execute("INSTALL spatial; LOAD spatial;")
@@ -408,8 +406,8 @@ def cities_with_hospitals(context: AssetExecutionContext, raw_cities_demo, raw_h
             SUM(h.beds) as total_beds,
             ROUND(SUM(h.beds)::FLOAT / c.population * 100000, 2) as beds_per_100k_pop,
             STRING_AGG(h.name, ', ') as hospital_names
-        FROM geoprocessing_demo.cities_demo c
-        LEFT JOIN geoprocessing_demo.hospitals_demo h
+        FROM cities c
+        LEFT JOIN hospitals h
         ON ST_DWithin(
             ST_GeomFromGeoJSON(c.geometry),
             ST_GeomFromGeoJSON(h.geometry),
@@ -474,19 +472,16 @@ def cities_with_hospitals(context: AssetExecutionContext, raw_cities_demo, raw_h
     group_name="geoprocessing",
     description="Find nearest hospital to each school for emergency planning",
     compute_kind="spatial",
-    ins={
-        "raw_schools_demo": AssetIn(key=AssetKey("raw_schools_demo")),
-        "raw_hospitals_demo": AssetIn(key=AssetKey("raw_hospitals_demo")),
-    },
+    deps=[raw_schools, raw_hospitals],
 )
-def nearest_hospital_to_schools(context: AssetExecutionContext, raw_schools_demo, raw_hospitals_demo) -> MaterializeResult:
+def nearest_hospital_to_schools(context: AssetExecutionContext) -> MaterializeResult:
     """
     Geoprocessing: Nearest Neighbor Analysis
     
     Find closest trauma center to each school for emergency response planning.
     Real-world use: Emergency preparedness, evacuation planning.
     """
-    conn = duckdb.connect("spatial_demo.duckdb")
+    conn = duckdb.connect("geoprocessing_demo.duckdb")
     
     try:
         conn.execute("INSTALL spatial; LOAD spatial;")
@@ -513,10 +508,10 @@ def nearest_hospital_to_schools(context: AssetExecutionContext, raw_schools_demo
                 ST_GeomFromGeoJSON(s.geometry),
                 ST_GeomFromGeoJSON(h.geometry)
             ) * 111.32 / 50.0 * 60.0, 1) as estimated_time_minutes
-        FROM geoprocessing_demo.schools_demo s
+        FROM schools s
         CROSS JOIN LATERAL (
             SELECT id, name, trauma_level, beds, geometry
-            FROM geoprocessing_demo.hospitals_demo h
+            FROM hospitals h
             ORDER BY ST_Distance(
                 ST_GeomFromGeoJSON(s.geometry),
                 ST_GeomFromGeoJSON(h.geometry)
@@ -581,29 +576,20 @@ def nearest_hospital_to_schools(context: AssetExecutionContext, raw_schools_demo
     group_name="analytics",
     description="Calculate spatial density metrics for healthcare facilities",
     compute_kind="analytics",
-    ins={
-        "raw_cities_demo": AssetIn(key=AssetKey("raw_cities_demo")),
-        "hospital_service_areas": AssetIn(key=AssetKey("hospital_service_areas")),
-        "cities_with_hospitals": AssetIn(key=AssetKey("cities_with_hospitals")),
-    },
+    deps=[raw_cities, hospital_service_areas, cities_with_hospitals],
 )
-def healthcare_density_analysis(
-    context: AssetExecutionContext,
-    raw_cities_demo,
-    hospital_service_areas,
-    cities_with_hospitals
-) -> MaterializeResult:
+def healthcare_density_analysis(context: AssetExecutionContext) -> MaterializeResult:
     """
     Advanced Analytics: Density and Coverage Analysis
     
     Combine multiple spatial layers to calculate healthcare accessibility metrics.
     Real-world use: Policy decisions, investment planning.
     """
-    conn = duckdb.connect("spatial_demo.duckdb")
+    conn = duckdb.connect("geoprocessing_demo.duckdb")
     
     # Calculate overall metrics
-    total_pop = conn.execute("SELECT SUM(population) FROM geoprocessing_demo.cities_demo").fetchone()[0]
-    total_beds = conn.execute("SELECT SUM(beds) FROM geoprocessing_demo.hospitals_demo").fetchone()[0]
+    total_pop = conn.execute("SELECT SUM(population) FROM cities").fetchone()[0]
+    total_beds = conn.execute("SELECT SUM(beds) FROM hospitals").fetchone()[0]
     total_coverage = conn.execute("SELECT SUM(coverage_area_sq_km) FROM hospital_service_areas").fetchone()[0]
     
     # Population density analysis
@@ -673,9 +659,9 @@ def healthcare_density_analysis(
 defs = Definitions(
     assets=[
         # Raw data
-        raw_cities_demo,
-        raw_hospitals_demo,
-        raw_schools_demo,
+        raw_cities,
+        raw_hospitals,
+        raw_schools,
         # Geoprocessing
         hospital_service_areas,
         cities_with_hospitals,

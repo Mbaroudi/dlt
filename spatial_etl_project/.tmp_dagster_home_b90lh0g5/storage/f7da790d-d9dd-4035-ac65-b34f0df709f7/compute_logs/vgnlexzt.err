@@ -1,0 +1,6 @@
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30001 - LOGS_CAPTURED - Started capturing logs in process (pid: 30001).
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30001 - raw_hospitals_demo - STEP_START - Started execution of step "raw_hospitals_demo".
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mINFO[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - raw_hospitals_demo - Loaded 5 hospitals
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30001 - raw_hospitals_demo - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30001 - raw_hospitals_demo - ASSET_MATERIALIZATION - Materialized value raw_hospitals_demo.
+[32m2025-10-09 09:07:41 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - f7da790d-d9dd-4035-ac65-b34f0df709f7 - 30001 - raw_hospitals_demo - STEP_SUCCESS - Finished execution of step "raw_hospitals_demo" in 750ms.
