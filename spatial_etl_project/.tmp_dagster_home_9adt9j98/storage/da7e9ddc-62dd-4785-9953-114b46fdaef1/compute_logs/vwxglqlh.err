@@ -1,0 +1,49 @@
+[32m2025-10-08 22:01:01 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - da7e9ddc-62dd-4785-9953-114b46fdaef1 - 4765 - LOGS_CAPTURED - Started capturing logs in process (pid: 4765).
+[32m2025-10-08 22:01:01 +0200[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - da7e9ddc-62dd-4785-9953-114b46fdaef1 - 4765 - raw_cities_demo - STEP_START - Started execution of step "raw_cities_demo".
+[32m2025-10-08 22:01:01 +0200[0m - dagster - [34mERROR[0m - [31m__ASSET_JOB - da7e9ddc-62dd-4785-9953-114b46fdaef1 - 4765 - raw_cities_demo - STEP_FAILURE - Execution of step "raw_cities_demo" failed.
+
+dagster._core.errors.DagsterExecutionStepExecutionError: Error occurred while executing op "raw_cities_demo"::
+
+PermissionError: [Errno 13] Permission denied: '/Users/malek/dlt/dlt/spatial_etl_project/data/output/pipelines/spatial_demo/state.json'
+
+Stack Trace:
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/execution/plan/utils.py", line 57, in op_execution_error_boundary
+    yield
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_utils/__init__.py", line 392, in iterate_with_context
+    next_output = next(iterator)
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/execution/plan/compute_generator.py", line 137, in _coerce_op_compute_fn_to_iterator
+    result = invoke_compute_fn(
+  File "/Users/malek/opt/anaconda3/lib/python3.9/site-packages/dagster/_core/execution/plan/compute_generator.py", line 117, in invoke_compute_fn
+    return fn(context, **args_to_pass) if context_arg_provided else fn(**args_to_pass)
+  File "dagster_demo.py", line 184, in raw_cities_demo
+    pipeline = dlt.pipeline(
+  File "/Users/malek/dlt/dlt/dlt/common/configuration/inject.py", line 274, in _wrap
+    return f(*bound_args.args, **bound_args.kwargs)
+  File "/Users/malek/dlt/dlt/dlt/pipeline/__init__.py", line 164, in pipeline
+    p = _impl_cls(
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 358, in __init__
+    with self.managed_state() as state:
+  File "/Users/malek/opt/anaconda3/lib/python3.9/contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 1657, in managed_state
+    state = self._get_state()
+  File "/Users/malek/dlt/dlt/dlt/pipeline/pipeline.py", line 1560, in _get_state
+    state = json_decode_state(self._pipeline_storage.load(Pipeline.STATE_FILE))
+  File "/Users/malek/dlt/dlt/dlt/common/storages/file_storage.py", line 83, in load
+    with self.open_file(relative_path) as text_file:
+  File "/Users/malek/dlt/dlt/dlt/common/storages/file_storage.py", line 113, in open_file
+    return FileStorage.open_zipsafe_ro(self.make_full_path(relative_path), mode)
+  File "/Users/malek/dlt/dlt/dlt/common/storages/file_storage.py", line 323, in open_zipsafe_ro
+    return open(path, origmode, encoding=encoding, **kwargs)
+
+The above exception occurred during handling of the following exception:
+PermissionError: [Errno 13] Permission denied: '/Users/malek/dlt/dlt/spatial_etl_project/data/output/pipelines/spatial_demo/state.json'
+
+Stack Trace:
+  File "/Users/malek/dlt/dlt/dlt/common/storages/file_storage.py", line 318, in open_zipsafe_ro
+    f = gzip.open(path, mode, encoding=encoding, **kwargs)
+  File "/Users/malek/opt/anaconda3/lib/python3.9/gzip.py", line 58, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+  File "/Users/malek/opt/anaconda3/lib/python3.9/gzip.py", line 173, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+[0m

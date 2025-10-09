@@ -185,7 +185,8 @@ def raw_cities_demo(context: AssetExecutionContext) -> MaterializeResult:
         pipeline_name="spatial_demo",
         destination="duckdb",
         dataset_name="geoprocessing_demo",
-        dev_mode=True
+        dev_mode=True,
+        pipelines_dir="/tmp/dagster_spatial_pipelines"
     )
     
     info = pipeline.run(cities_source())
